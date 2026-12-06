@@ -1,0 +1,71 @@
+server:
+  port: 8888
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - http://localhost:4200
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowed-headers:
+                  - '*'
+                allow-credentials: true
+                max-age: 3600
+          routes:
+            - id: customer-command
+              uri: lb://customer-command
+              predicates:
+                - Path=/api/customers/commands/**
+              filters:
+                - StripPrefix=1
+            - id: customer-query
+              uri: lb://customer-query
+              predicates:
+                - Path=/api/customers/queries/**
+              filters:
+                - StripPrefix=1
+            - id: inventory-command
+              uri: lb://inventory-command
+              predicates:
+                - Path=/api/inventory/commands/**
+              filters:
+                - StripPrefix=1
+            - id: inventory-query
+              uri: lb://inventory-query
+              predicates:
+                - Path=/api/inventory/queries/**
+              filters:
+                - StripPrefix=1
+            - id: order-command
+              uri: lb://order-command
+              predicates:
+                - Path=/api/orders/commands/**
+              filters:
+                - StripPrefix=1
+            - id: order-query
+              uri: lb://order-query
+              predicates:
+                - Path=/api/orders/queries/**
+              filters:
+                - StripPrefix=1
+            - id: analytics-service
+              uri: lb://analytics-service
+              predicates:
+                - Path=/api/analytics/**
+              filters:
+                - StripPrefix=1

@@ -1,0 +1,43 @@
+{
+  "realm": "order-platform",
+  "enabled": true,
+  "displayName": "Event Driven Order Platform",
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "May create and change platform data" },
+      { "name": "USER", "description": "May read platform data and analytics" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "frontend",
+      "name": "Angular frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      },
+      "defaultClientScopes": ["web-origins", "profile", "email", "roles"]
+    },
+    {
+      "clientId": "gateway",
+      "name": "API gateway resource server",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    }
+  ]
+}
